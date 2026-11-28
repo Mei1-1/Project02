@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bs-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -11,12 +11,45 @@
     <script src="js/main.js" defer></script>
   </head>
   <body>
-    <header class="site-header">
-      <img src="assets/batman.png" width="75px" />
-      <nav>
-        <a href="index.html">Home</a>
-        <a href="detail.html">Case study</a>
-        <a href="#contactInfo">Contact</a>
+    <header>
+      <nav class="navbar lg:navbar-expand bg-1 fg-2" aria-label="Main navigation">
+        <div class="container">
+          <a class="navbar-brand fw-bold" href="index.html">Daniel</a>
+          <div class="d-flex align-items-center gap-2 ms-auto me-2 lg:order-3">
+            <button type="button" id="themeBtn" class="btn-subtle theme-secondary btn-sm" aria-pressed="false">Dark mode</button>
+            <span class="badge theme-primary" aria-live="polite">Saved: <span id="savedCount">0</span></span>
+          </div>
+          <button
+            class="btn-icon navbar-toggler"
+            type="button"
+            data-bs-toggle="drawer"
+            data-bs-target="#navbarNavMenu"
+            aria-controls="navbarNavMenu"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <span class="navbar-toggler-icon" aria-hidden="true"></span>
+          </button>
+          <dialog class="drawer drawer-end" tabindex="-1" id="navbarNavMenu" aria-labelledby="navbarNavMenuLabel">
+            <div class="drawer-header">
+              <span class="drawer-title h5" id="navbarNavMenuLabel">Menu</span>
+              <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+            </div>
+            <div class="drawer-body">
+              <ul class="nav nav-pills">
+                <li class="nav-item">
+                  <a class="nav-link active" aria-current="page" href="index.html">Home</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="detail.html">Case Study</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="contact.html">Contact</a>
+                </li>
+              </ul>
+            </div>
+          </dialog>
+        </div>
       </nav>
     </header>
 
@@ -68,8 +101,10 @@
     </main>
 
     <footer class="site-footer">
-      <div>© 2026 Daniel</div>
-      <a href="#contactInfo">Email</a>
+      <div class="site-footer-inner">
+        <span>© 2026 Daniel</span>
+        <a href="contact.html">Get in touch</a>
+      </div>
     </footer>
   </body>
 </html>

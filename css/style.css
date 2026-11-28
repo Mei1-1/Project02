@@ -1,39 +1,63 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: Arial, Helvetica, sans-serif;
-  --ink: #202824;
-  --muted: #68736d;
-  --line: #dfe3dc;
+/* Design tokens */
+:root {
+  --color-primary: #365f4b;
+  --color-ink: #202824;
+  --color-muted: #5a6660;
+  --color-surface: #f7f7f2;
+  --color-border: #dfe3dc;
+
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.75rem;
+
+  /* Bootstrap 6 primary theme tokens */
+  --bs-primary-base: var(--color-primary);
+  --bs-primary-bg: var(--color-primary);
+  --bs-primary-border: var(--color-primary);
+  --bs-primary-fg: var(--color-primary);
+  --bs-primary-contrast: #ffffff;
+  --bs-primary-focus-ring: rgba(54, 95, 75, 0.35);
+
+  /* temp */
+  --ink: var(--color-ink);
+  --muted: var(--color-muted);
+  --line: var(--color-border);
 }
-body {
-  background: #f7f7f2;
-  color: var(--ink);
-  line-height: 1.6;
+
+[data-bs-theme="dark"] {
+  --color-primary: #5aa37e;
+  --color-border: #34403a;
+  --bs-primary-base: var(--color-primary);
+  --bs-primary-bg: var(--color-primary);
+  --bs-primary-border: var(--color-primary);
+  --bs-primary-fg: #8fd1ae;
+  --bs-primary-contrast: #0f1713;
 }
-a {
-  color: inherit;
+
+/* Keyboard focus for interactive item */
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
 }
-.site-header,
+
+/* Custom Flexbox footer */
 .site-footer {
+  border-top: 1px solid var(--color-border);
+  padding: var(--space-lg) var(--space-md);
+  margin-top: 3rem;
+}
+
+.site-footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
   display: flex;
   justify-content: space-between;
-  border-bottom: 1px solid var(--line);
   align-items: center;
-  gap: 16px;
-  padding: 22px 22px;
-}
-nav {
-  display: flex;
-  gap: 36px;
-  font-size: 0.9rem;
-}
-nav a {
-  color: var(--muted);
-}
-nav a:hover {
-  color: var(--ink);
+  flex-wrap: wrap;
+  gap: var(--space-md);
 }
 .wrap {
   width: 80%;
@@ -155,13 +179,6 @@ a.button {
 .card-txt .text-link {
   margin-top: auto;
   padding-top: 18px;
-}
-.site-footer {
-  align-items: center;
-  border-top: 1px solid var(--line);
-  border-bottom: 0;
-  color: var(--muted);
-  font-size: 0.85rem;
 }
 .detail-layout {
   padding-top: 75px;
