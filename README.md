@@ -1,2 +1,1 @@
-# CCT360-template
-CCT Github Template
+# Daniel — Creative Portfolio (Project 2)
