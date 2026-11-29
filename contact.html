@@ -53,8 +53,101 @@
     </header>
 
     <main class="container py-4">
-      <h1>Contact</h1>
-      <p class="lead">text.</p>
+      <section style="max-width: 720px" class="mx-auto">
+        <h1 class="mb-2">Contact</h1>
+
+        <form id="contactForm" novalidate>
+          <div class="row g-3">
+            <div class="col-12 md:col-6">
+              <div class="form-field">
+                <label for="firstName" class="form-label">First name</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="firstName"
+                  required
+                  aria-describedby="firstNameFeedback"
+                  placeholder="first name"
+                />
+                <div id="firstNameFeedback" class="invalid-feed2back"></div>
+              </div>
+            </div>
+
+            <div class="col-12 md:col-6">
+              <div class="form-field">
+                <label for="lastName" class="form-label">Last name</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="lastName"
+                  required
+                  aria-describedby="lastNameFeedback"
+                  placeholder="last name"
+                />
+                <div id="lastNameFeedback" class="invalid-feedback"></div>
+              </div>
+            </div>
+
+            <div class="col-12 md:col-6">
+              <div class="form-field">
+                <label for="email" class="form-label">Email</label>
+                <input
+                  type="email"
+                  class="form-control"
+                  id="email"
+                  placeholder="name@example.com"
+                  required
+                  aria-describedby="emailFeedback"
+                />
+                <div id="emailFeedback" class="invalid-feedback"></div>
+              </div>
+            </div>
+
+            <div class="col-12 md:col-6">
+              <div class="form-field">
+                <label for="topic" class="form-label">Topic</label>
+                <select class="form-control" id="topic" required aria-describedby="topicFeedback">
+                  <option value="">Choose a topic...</option>
+                  <option value="project">Project inquiry</option>
+                  <option value="collaboration">Collaboration</option>
+                  <option value="feedback">General feedback</option>
+                </select>
+                <div id="topicFeedback" class="invalid-feedback"></div>
+              </div>
+            </div>
+
+            <div class="col-12">
+              <div class="form-field">
+                <label for="message" class="form-label">Message</label>
+                <textarea
+                  class="form-control"
+                  id="message"
+                  rows="4"
+                  required
+                  minlength="10"
+                  maxlength="500"
+                  aria-describedby="charCount messageFeedback"
+                  placeholder="Your message here..."
+                ></textarea>
+                <div id="charCount" class="form-text" aria-live="polite">0 / 500 characters</div>
+                <div id="messageFeedback" class="invalid-feedback"></div>
+              </div>
+            </div>
+
+            <div class="col-12">
+              <div class="form-field">
+                <input type="checkbox" id="consent" class="check" required aria-describedby="consentFeedback" />
+                <label for="consent">I agree to be contacted.</label>
+                <div id="consentFeedback" class="invalid-feedback"></div>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-solid theme-primary mt-4">Send</button>
+        </form>
+
+        <div id="confirmBox" class="alert theme-primary d-none mt-4" role="status" aria-live="polite"></div>
+      </section>
     </main>
 
     <footer class="site-footer">

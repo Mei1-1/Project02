@@ -157,3 +157,89 @@ function toggleReadMore() {
 if (readMoreBtn && moreNotes) {
   readMoreBtn.addEventListener("click", toggleReadMore);
 }
+
+/* =========================================================
+   4. Contact Form Validation & Character Counter (contact.html)
+   ========================================================= */
+const contactForm = document.querySelector("#contactForm");
+const messageInput = document.querySelector("#message");
+const charCount = document.querySelector("#charCount");
+
+// Update live char counter
+function updateCharCount() {
+  const max = messageInput.getAttribute("maxlength") || 500;
+  charCount.textContent = `${messageInput.value.length} / ${max} characters`;
+}
+
+// Show validation error msg
+function showError(input, message) {
+  input.classList.add("is-invalid");
+  const feedback = document.querySelector(`#${input.id}Feedback`);
+  if (feedback) feedback.textContent = message;
+}
+
+// Clear validation error state on a field
+function clearError(input) {
+  input.classList.remove("is-invalid");
+  const feedback = document.querySelector(`#${input.id}Feedback`);
+  if (feedback) feedback.textContent = "";
+}
+
+// Check validation for a single required field
+function checkField(input) {
+  clearError(input);
+  if (input.validity.valueMissing) {
+    const msg = input.type === "checkbox" ? "Tick this box to continue." : "This field is required.";
+    showError(input, msg);
+    return false;
+  }
+  if (input.validity.typeMismatch) {
+    showError(input, "Enter a valid email address.");
+    return false;
+  }
+  if (input.validity.tooShort) {
+    showError(input, `Enter at least ${input.minLength} characters.`);
+    return false;
+  }
+  return true;
+}
+
+if (messageInput && charCount) {
+  updateCharCount();
+  messageInput.addEventListener("input", updateCharCount);
+}
+
+if (contactForm) {
+  contactForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    let allGood = true;
+
+    contactForm.querySelectorAll("[required]").forEach((field) => {
+      if (!checkField(field)) allGood = false;
+    });
+
+    if (!allGood) {
+      contactForm.querySelector(".is-invalid").focus();
+      return;
+    }
+
+    const firstName = document.querySelector("#firstName");
+    const confirmBox = document.querySelector("#confirmBox");
+    confirmBox.textContent = `Thanks, ${firstName.value}! Your message has been sent.`;
+    confirmBox.classList.remove("d-none");
+    contactForm.reset();
+    if (messageInput && charCount) updateCharCount();
+  });
+
+  contactForm.addEventListener("input", (event) => {
+    if (event.target.classList.contains("is-invalid")) {
+      checkField(event.target);
+    }
+  });
+
+  contactForm.addEventListener("change", (event) => {
+    if (event.target.classList.contains("is-invalid")) {
+      checkField(event.target);
+    }
+  });
+}
