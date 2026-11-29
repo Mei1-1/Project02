@@ -140,3 +140,20 @@ if (projectList && typeof projects !== "undefined") {
     });
   }
 }
+
+/* =========================================================
+   3. Read More / Show Less Toggle (detail.html)
+   ========================================================= */
+const readMoreBtn = document.querySelector("#readMoreBtn");
+const moreNotes = document.querySelector("#moreNotes");
+
+// Expand or collapse extra notes on the details page
+function toggleReadMore() {
+  const isHidden = moreNotes.classList.toggle("d-none");
+  readMoreBtn.textContent = isHidden ? "Read more" : "Show less";
+  readMoreBtn.setAttribute("aria-expanded", String(!isHidden));
+}
+
+if (readMoreBtn && moreNotes) {
+  readMoreBtn.addEventListener("click", toggleReadMore);
+}
