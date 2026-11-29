@@ -56,9 +56,7 @@
     <main class="container py-4">
       <section class="mb-5" aria-labelledby="heroHeading">
         <h1 id="heroHeading" class="mb-2">Creative Portfolio</h1>
-        <p class="lead mb-4">
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin rutrum congue nunc vel faucibus.
-        </p>
+        <p class="lead mb-4">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin rutrum congue nunc vel faucibus.</p>
 
         <div id="heroCarousel" class="carousel carousel-overlay slide">
           <div class="carousel-inner rounded-4">
@@ -121,38 +119,53 @@
         </div>
       </section>
 
-      <section class="work-section">
-        <div class="section-heading">
-          <h2>Projects</h2>
+      <section aria-labelledby="projectsHeading">
+        <h2 id="projectsHeading" class="mb-3">Projects</h2>
+
+        <div class="row g-3 align-items-end mb-3">
+          <div class="col-12 md:col-5">
+            <label for="searchBox" class="form-label">Search projects</label>
+            <input type="search" id="searchBox" class="form-control" placeholder="Type to search..." />
+          </div>
+          <div class="col-12 md:col-7">
+            <div class="d-flex flex-wrap gap-2" role="group" aria-label="Filter by category">
+              <button type="button" class="btn-solid theme-primary filter-btn is-active" data-category="All" aria-pressed="true">
+                All
+              </button>
+              <button type="button" class="btn-solid theme-primary filter-btn" data-category="Apps" aria-pressed="false">
+                Apps
+              </button>
+              <button type="button" class="btn-solid theme-primary filter-btn" data-category="Web" aria-pressed="false">
+                Web
+              </button>
+              <button type="button" class="btn-solid theme-primary filter-btn" data-category="Visual" aria-pressed="false">
+                Visual
+              </button>
+            </div>
+          </div>
         </div>
-        <div class="cards-gallery">
-          <article class="card">
-            <div class="project-art art-one">01</div>
-            <div class="card-txt">
-              <h3>Fieldnotes</h3>
-              <p>A simple project that helps with remembering things.</p>
-              <a class="text-link" href="detail.html">Explore project</a>
-            </div>
-          </article>
-          <article class="card">
-            <div class="project-art art-two">02</div>
-            <div class="card-txt">
-              <h3>Project 02</h3>
-              <p>Another project that I am definitely working on right now.</p>
-              <a class="text-link" href="detail.html">Explore project</a>
-            </div>
-          </article>
-          <article class="card">
-            <div class="project-art art-three">03</div>
-            <div class="card-txt">
-              <h3>Project 03</h3>
-              <p>Another project that I am definitely working on right now.</p>
-              <a class="text-link" href="detail.html">Explore project</a>
-            </div>
-          </article>
-        </div>
+
+        <p id="count" role="status" aria-live="polite" class="mb-3"></p>
+
+        <!-- Cards rendered by js/main.js from js/data.js -->
+        <div class="row g-4" id="projectList"></div>
       </section>
     </main>
+
+    <dialog class="dialog dialog-slide-down" id="projectDialog" aria-labelledby="dialogTitle">
+      <div class="dialog-header">
+        <h2 class="dialog-title h4" id="dialogTitle">Project Details</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+      </div>
+      <div class="dialog-body">
+        <p id="dialogMeta" class="small mb-2"></p>
+        <p id="dialogBody"></p>
+      </div>
+      <div class="dialog-footer">
+        <a href="detail.html" class="btn-solid theme-primary">Open case study</a>
+        <button type="button" class="btn-subtle theme-secondary" data-bs-dismiss="dialog">Close</button>
+      </div>
+    </dialog>
 
     <footer class="site-footer">
       <div class="site-footer-inner">

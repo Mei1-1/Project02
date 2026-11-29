@@ -49,6 +49,30 @@
   object-fit: cover;
 }
 
+/* Card image sizing */
+.project-card-img {
+  height: 200px;
+  object-fit: cover;
+}
+
+/* filter and saved button states */
+.is-saved,
+.filter-btn.is-active {
+  outline: 3px solid var(--bs-primary-border);
+  outline-offset: 2px;
+}
+
+/* Custom flexbox layout */
+.card-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+
 /* Custom Flexbox footer */
 .site-footer {
   border-top: 1px solid var(--color-border);
@@ -75,74 +99,6 @@
   font-size: 0.7rem;
   font-weight: 700;
   color: var(--muted);
-}
-.text-link {
-  font-size: 0.88rem;
-  font-weight: 700;
-}
-.work-section {
-  padding: 25px 0 75px;
-}
-.section-heading {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  margin-bottom: 26px;
-  font-size: 2.5rem;
-}
-.section-heading h2 {
-  font-size: 1.7rem;
-  letter-spacing: -0.05em;
-  margin: 5px 0 0;
-}
-.cards-gallery {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 20px;
-}
-.card {
-  display: flex;
-  flex-direction: column;
-  border: 1px solid var(--line);
-  background: #fff;
-}
-.project-art {
-  height: 230px;
-  position: relative;
-  overflow: hidden;
-  display: grid;
-  place-items: center;
-}
-.art-one {
-  background: #dce8dc;
-  color: #365f4b;
-}
-.art-two {
-  background: #f3e2d2;
-  color: #755640;
-}
-.art-three {
-  background: #e3dfed;
-  color: #62577c;
-}
-.card-txt {
-  padding: 22px;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-.card-txt h3 {
-  font-size: 1.35rem;
-  letter-spacing: -0.04em;
-  margin: 5px 0;
-}
-.card-txt p {
-  color: var(--muted);
-  font-size: 0.94rem;
-}
-.card-txt .text-link {
-  margin-top: auto;
-  padding-top: 18px;
 }
 .detail-layout {
   padding-top: 75px;
@@ -197,9 +153,6 @@
 }
 
 @media (min-width: 768px) {
-  .cards-gallery {
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  }
   .feature-art span {
     font-size: 3.7rem;
   }
