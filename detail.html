@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Daniel — Fieldnotes Case Study</title>
+    <title>Daniel — Details</title>
     <link rel="stylesheet" href="css/bootstrap.min.css" />
     <link rel="stylesheet" href="css/style.css" />
     <script type="module" src="js/bootstrap.bundle.min.js"></script>
@@ -40,7 +40,7 @@
                   <a class="nav-link" href="index.html">Home</a>
                 </li>
                 <li class="nav-item">
-                  <a class="nav-link active" aria-current="page" href="detail.html">Case Study</a>
+                  <a class="nav-link active" aria-current="page" href="detail.html">Details</a>
                 </li>
                 <li class="nav-item">
                   <a class="nav-link" href="contact.html">Contact</a>
@@ -52,49 +52,139 @@
       </nav>
     </header>
 
-    <main class="wrap detail-layout">
-      <section class="detail-hero">
+    <main class="container py-4">
+      <section class="mb-4">
         <h1>Fieldnotes</h1>
-        <p class="lead">A project I did to help with making notes!</p>
+        <p class="lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin rutrum congue nunc vel faucibus.</p>
       </section>
-      <div class="content-grid">
-        <article class="article-body">
-          <div class="feature-art" role="img">
-            <span>Did you<br />forget something?</span>
-          </div>
-          <h2>The challenge</h2>
+
+      <div class="row g-4">
+        <article class="col-12 md:col-8">
+          <img src="assets/green.jpg" alt="Placeholder preview image for Fieldnotes" class="detail-media mb-4" />
+          <h2>Overview</h2>
           <p>
             Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin rutrum congue nunc vel faucibus. Integer at eleifend
-            libero, ut elementum dui.
+            libero, ut elementum dui. Donec non arcu gravida, dictum nibh nec, facilisis lacus.
           </p>
-          <h2>The approach</h2>
-          <p>
-            Donec non arcu gravida, dictum nibh nec, facilisis lacus. Proin faucibus enim at tristique aliquam. Maecenas ut
-            dignissim tellus, eleifend ultrices turpis. Ut ligula ipsum, vehicula quis neque ac, vestibulum placerat eros.
-          </p>
-          <h2>Outcome</h2>
-          <p>
-            Fusce interdum dictum fringilla. Nam id massa hendrerit, varius lorem nec, ultrices sem. Donec et tincidunt eros.
-            Donec vestibulum odio in purus pellentesque tristique. Aliquam feugiat ex et vulputate euismod. Nulla rutrum vitae
-            libero quis finibus.
-          </p>
+
+          <div id="moreNotes" class="d-none">
+            <p>
+              Proin faucibus enim at tristique aliquam. Maecenas ut dignissim tellus, eleifend ultrices turpis. Ut ligula ipsum,
+              vehicula quis neque ac, vestibulum placerat eros.
+            </p>
+          </div>
+          <button
+            type="button"
+            id="readMoreBtn"
+            class="btn-subtle theme-secondary mb-4"
+            aria-controls="moreNotes"
+            aria-expanded="false"
+          >
+            Read more
+          </button>
+
+          <h2>Results & Key Points</h2>
+          <ul class="mb-4">
+            <li>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</li>
+            <li>Fusce interdum dictum fringilla nam id massa hendrerit.</li>
+            <li>Donec vestibulum odio in purus pellentesque tristique.</li>
+          </ul>
+
+          <h2>Frequently Asked Questions</h2>
+          <div class="accordion accordion-gap">
+            <details class="accordion-item" name="detail-faq">
+              <summary class="accordion-header">
+                What problem did Fieldnotes solve?
+                <svg
+                  class="accordion-icon"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m2 5 6 6 6-6" />
+                </svg>
+              </summary>
+              <div class="accordion-body">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer at eleifend libero, ut elementum dui.
+              </div>
+            </details>
+
+            <details class="accordion-item" name="detail-faq">
+              <summary class="accordion-header">
+                How was the interface tested?
+                <svg
+                  class="accordion-icon"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m2 5 6 6 6-6" />
+                </svg>
+              </summary>
+              <div class="accordion-body">
+                Donec non arcu gravida, dictum nibh nec, facilisis lacus. Proin faucibus enim at tristique aliquam.
+              </div>
+            </details>
+
+            <details class="accordion-item" name="detail-faq">
+              <summary class="accordion-header">
+                What tools were used to build it?
+                <svg
+                  class="accordion-icon"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m2 5 6 6 6-6" />
+                </svg>
+              </summary>
+              <div class="accordion-body">Aliquam feugiat ex et vulputate euismod. Nulla rutrum vitae libero quis finibus.</div>
+            </details>
+          </div>
         </article>
-        <aside class="project-meta">
-          <div>
-            <span class="small-label">Year</span>
-            <p>2026</p>
-          </div>
-          <div>
-            <span class="small-label">Category</span>
-            <p>Digital application</p>
-          </div>
-          <div>
-            <span class="small-label">Focus</span>
-            <p>Visual design</p>
-          </div>
-          <div>
-            <span class="small-label">Tools</span>
-            <p>Figma, HTML, CSS</p>
+
+        <aside class="col-12 md:col-4" aria-labelledby="metaHeading">
+          <h2 id="metaHeading" class="h4 mb-3">Project Details</h2>
+          <dl class="mb-0">
+            <dt class="small text-uppercase">Year</dt>
+            <dd class="mb-3">2026</dd>
+            <dt class="small text-uppercase">Category</dt>
+            <dd class="mb-3">Apps</dd>
+            <dt class="small text-uppercase">Focus</dt>
+            <dd class="mb-3">Visual Design</dd>
+            <dt class="small text-uppercase">Tools</dt>
+            <dd class="mb-0">Figma, HTML, CSS, JS</dd>
+          </dl>
+
+          <div class="sidebar-stats-grid" aria-label="Project highlights">
+            <div class="stat-tile">
+              <span class="stat-value">6 wks</span>
+              <span class="stat-label">Timeline</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-value">120</span>
+              <span class="stat-label">Screens</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-value">3</span>
+              <span class="stat-label">Iterations</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-value">100%</span>
+              <span class="stat-label">Responsive</span>
+            </div>
           </div>
         </aside>
       </div>
